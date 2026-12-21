@@ -157,7 +157,7 @@ test('wishlist : la somme des priorités est le nombre de sets souhaités', () =
 });
 
 // ---------- activité de l'année ----------
-const AUJ = new Date(2026, 10, 3);
+const AUJ = new Date('2026-11-03T00:00:00+01:00');
 const ACT = [
   rg({ dateAchat: '2026-02-01', dateMontage: '2026-02-05' }),
   rg({ dateAchat: '2026-03-01' }),
@@ -174,7 +174,7 @@ test('activité : absente tant qu\'aucune date n\'est saisie', () => {
 });
 
 test('activité : une année sans achat affiche 0, pas rien', () => {
-  assert.deepEqual(calculerStats(ACT, new Date(2030, 0, 1)).activite, { annee: 2030, achetes: 0, montes: 0 });
+  assert.deepEqual(calculerStats(ACT, new Date('2030-01-01T00:00:00+01:00')).activite, { annee: 2030, achetes: 0, montes: 0 });
 });
 
 test('stats : « Salon » et « salon » ne font qu\'une barre d\'emplacement', () => {
@@ -326,7 +326,7 @@ test('avancement : chaque barre de la pile égale la liste filtrée, rien sans �
 });
 
 test('moisRecents : douze mois, du plus ancien au courant, en passant l\'année', () => {
-  const m = moisRecents(new Date(2026, 1, 15));
+  const m = moisRecents(new Date('2026-02-15T00:00:00+01:00'));
   assert.equal(m.length, 12);
   assert.equal(m[0].cle, '2025-03');
   assert.equal(m[11].cle, '2026-02');
@@ -334,12 +334,12 @@ test('moisRecents : douze mois, du plus ancien au courant, en passant l\'année'
 });
 
 test('mensuel : achats, montages et ajouts par mois ; rien hors des douze mois ; absent sans activité', () => {
-  const maintenant = new Date(2026, 10, 15);
+  const maintenant = new Date('2026-11-15T00:00:00+01:00');
   const st = calculerStats([
     set({ nom: 'A', dateAchat: '2026-11-03', dateMontage: '2026-11-20' }),
     set({ nom: 'B', dateAchat: '2026-10-30', dateMontage: null }),
     set({ nom: 'C', dateAchat: '2019-01-01', dateMontage: '2019-02-01' }),
-    set({ nom: 'D', dateAjout: new Date(2026, 10, 2, 12).toISOString() }),
+    set({ nom: 'D', dateAjout: new Date('2026-11-02T12:00:00+01:00').toISOString() }),
   ], maintenant);
   const nov = st.mensuel.mois.find((m) => m.cle === '2026-11');
   const oct = st.mensuel.mois.find((m) => m.cle === '2026-10');
@@ -380,7 +380,7 @@ test('budget : aucun prix connu, pas de budget ; un set possédé n\'y entre jam
 });
 
 test('wishlist : les sorties et retraits à venir sont calculés pour les sets souhaités seulement', () => {
-  const maintenant = new Date(2026, 10, 14);
+  const maintenant = new Date('2026-11-14T00:00:00+01:00');
   const sets = [
     set({ nom: 'A', statut: 'souhaité', dateRetrait: '2026-12-31' }),
     set({ nom: 'B', statut: 'possédé', dateRetrait: '2026-12-31' }),

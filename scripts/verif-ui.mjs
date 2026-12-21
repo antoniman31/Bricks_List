@@ -1271,6 +1271,20 @@ const ECRANS = {
   // Stats en sous-onglets (puces) : Aperçu, Répartition, Suivi, Wishlist. Un seul s'affiche à la fois, l'onglet est retenu au rechargement, la barre
   // reste collée sous l'en-tête quand on défile. Les blocs d'avant sont rangés tels quels ; les nouveaux (médiane, données, sous-thèmes, plus gros et
   // plus petits, pile à monter, retraits proches, prix par pièce) y sont dans le même style.
+  // Les libellés des graphiques suivent la taille de texte du système : agrandis, deux mois voisins ne doivent pas se recouvrir.
+  'stats : libellés des graphiques à texte agrandi': async (p) => {
+    await p.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    await p.click('.nav__item:has-text("Stats")');
+    for (const onglet of ['repartition', 'suivi']) {
+      await ongletStats(p, onglet);
+      const recouverts = await p.evaluate(() => [...document.querySelectorAll('svg')].flatMap((svg) => {
+        const t = [...svg.querySelectorAll('.courbe__axe')].map((e) => ({ texte: e.textContent, b: e.getBoundingClientRect() })).sort((a, b) => a.b.left - b.b.left);
+        return t.slice(1).filter((e, i) => e.b.left < t[i].b.right).map((e) => e.texte);
+      }));
+      exiger(recouverts.length === 0, `libellés recouverts (${onglet}) : ${recouverts.join(', ')}`);
+    }
+    await p.evaluate(() => { document.documentElement.style.fontSize = ''; });
+  },
   'stats (sous-onglets)': async (p) => {
     await p.click('.nav__item:has-text("Stats")');
     await p.waitForSelector('.stats__onglets');

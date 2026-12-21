@@ -40,3 +40,12 @@ test('les jetons de couleur existent dans les deux thèmes', () => {
   const orphelins = [...sombre].filter((n) => /voile|sur-photo|filet/.test(n) && !clair.has(n));
   assert.deepEqual(orphelins, [], `jetons absents du thème clair : ${orphelins.join(', ')}`);
 });
+
+test('la taille et l\'interligne du texte suivent la taille de police du système (rem), jamais des px', () => {
+  const feuille = readFileSync(new URL('../index.css', import.meta.url), 'utf8');
+  assert.deepEqual(feuille.match(/(?:font-size|line-height):\s*[\d.]+px/g) ?? [], []);
+});
+
+test('le manifeste ne verrouille pas l\'orientation : l\'appli a une mise en page large', () => {
+  assert.doesNotMatch(readFileSync(new URL('../../vite.config.js', import.meta.url), 'utf8'), /orientation:\s*'(portrait|landscape)/);
+});
