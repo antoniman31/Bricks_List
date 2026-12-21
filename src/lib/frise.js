@@ -3,6 +3,7 @@
 // écoulé depuis l'étape d'avant. Logique pure : la fiche ne fait que l'afficher.
 import { aujourdhuiISO, joursJusque } from './dates.js';
 import { relatif } from './sortie.js';
+import { dateParis } from './paris.js';
 
 const FORME = /^(\d{4})-(\d{2})-(\d{2})$/;
 const parties = (iso) => { const m = FORME.exec(iso ?? ''); return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null; };
@@ -28,7 +29,7 @@ export function ecartEntre(debut, fin) {
   return reste === 0 ? pluriel(ans, 'an') : `${pluriel(ans, 'an')} ${reste} mois`;
 }
 
-// La date d'ajout est un instant ISO : on en garde le jour dans le fuseau de l'appareil.
+// La date d'ajout est un instant ISO : on en garde le jour à Paris.
 const jourDAjout = (iso) => {
   const d = typeof iso === 'string' ? new Date(iso) : null;
   return d && !Number.isNaN(d.getTime()) ? aujourdhuiISO(d) : null;
@@ -67,7 +68,7 @@ export function etapesFrise(set, maintenant = new Date()) {
 export function dateEnDeux(iso) {
   const p = parties(iso);
   if (!p) return null;
-  const jour = new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  const jour = dateParis(Date.UTC(p[0], p[1] - 1, p[2]), { day: 'numeric', month: 'short' });
   return { jour, annee: String(p[0]) };
 }
 

@@ -1,11 +1,12 @@
 import { cleEmplacement, ecrituresEmplacements } from './emplacements.js';
 import { ETATS, LIBELLES_PRIORITE, PRIORITES } from './model.js';
-import { anneeDe } from './dates.js';
+import { anneeDe, anneeParis } from './dates.js';
 import { TAILLES, cleAnnee, cleTaille, libelleAnnee, manquants, modeAnnees } from './recherche.js';
 import { cleEtiquette } from './etiquettes.js';
 import { prixValide } from './prix.js';
 import { evenementsAVenir } from './avenir.js';
 import { budgetThemes, donnees, extremes, mediane, pileAncienne, prixPieceWishlist, sousThemes, urgentWishlist } from './statsPlus.js';
+import { jourParis } from './paris.js';
 
 // Chaque barre porte le filtre qui retrouve exactement ses sets. Le chiffre
 // affiché et la liste obtenue en la touchant utilisent donc les mêmes prédicats
@@ -144,21 +145,22 @@ function avancement(possedes) {
 }
 
 // Les douze derniers mois, du plus ancien au courant, avec ce qui s'y est passé. Les dates d'achat et de montage
-// sont des jours locaux (AAAA-MM-JJ) ; la date d'ajout est un instant, ramené au mois local de l'appareil.
+// sont des jours locaux (AAAA-MM-JJ) ; la date d'ajout est un instant, ramené au mois de Paris.
 export function moisRecents(maintenant, n = 12) {
   const liste = [];
+  const [annee, mois] = jourParis(maintenant).split('-').map(Number);
   for (let i = n - 1; i >= 0; i -= 1) {
-    const d = new Date(maintenant.getFullYear(), maintenant.getMonth() - i, 1);
-    liste.push({ cle: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`, annee: d.getFullYear(), mois: d.getMonth() });
+    const d = new Date(Date.UTC(annee, mois - 1 - i, 1));
+    liste.push({ cle: d.toISOString().slice(0, 7), annee: d.getUTCFullYear(), mois: d.getUTCMonth() });
   }
   return liste;
 }
 
-function moisLocal(iso) {
+function moisDeParis(iso) {
   if (typeof iso !== 'string') return null;
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  return jourParis(d).slice(0, 7);
 }
 
 function activiteMensuelle(possedes, maintenant) {
@@ -166,7 +168,7 @@ function activiteMensuelle(possedes, maintenant) {
     ...m,
     achetes: possedes.filter((s) => typeof s.dateAchat === 'string' && s.dateAchat.slice(0, 7) === m.cle).length,
     montes: possedes.filter((s) => typeof s.dateMontage === 'string' && s.dateMontage.slice(0, 7) === m.cle).length,
-    ajoutes: possedes.filter((s) => moisLocal(s.dateAjout) === m.cle).length,
+    ajoutes: possedes.filter((s) => moisDeParis(s.dateAjout) === m.cle).length,
   }));
   const somme = (c) => mois.reduce((t, m) => t + m[c], 0);
   return {
@@ -249,9 +251,9 @@ export function calculerStats(sets, maintenant = new Date()) {
     // croire que rien n'a été acheté alors que rien n'a été renseigné.
     activite: possedes.some((s) => s.dateAchat || s.dateMontage)
       ? {
-        annee: maintenant.getFullYear(),
-        achetes: possedes.filter((s) => anneeDe(s.dateAchat) === maintenant.getFullYear()).length,
-        montes: possedes.filter((s) => anneeDe(s.dateMontage) === maintenant.getFullYear()).length,
+        annee: anneeParis(maintenant),
+        achetes: possedes.filter((s) => anneeDe(s.dateAchat) === anneeParis(maintenant)).length,
+        montes: possedes.filter((s) => anneeDe(s.dateMontage) === anneeParis(maintenant)).length,
       }
       : null,
     avancement: avancement(possedes),

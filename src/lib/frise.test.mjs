@@ -22,7 +22,7 @@ test('ecartEntre : rien si une date manque, est invalide ou vient avant l\'autre
   }
 });
 
-const MAINTENANT = new Date(2026, 10, 14, 12); // 14 novembre 2026
+const MAINTENANT = new Date('2026-11-14T12:00:00+01:00'); // 14 novembre 2026
 
 test('etapesFrise : un set possédé a trois étapes, chacune avec l\'écart depuis la précédente', () => {
   const e = etapesFrise({ statut: 'possédé', dateSortie: '2017-10-01', dateAchat: '2025-03-12', dateMontage: '2025-04-02' }, MAINTENANT);

@@ -12,6 +12,7 @@ import { etapesFrise, dateEnDeux, ICONES_ETAPE } from '../lib/frise.js'
 import { PRIX_MAX, formaterPrix, lirePrixSaisi, prixPourSaisie } from '../lib/prix.js'
 import { messageRelais, recupererNotices } from '../lib/relais.js'
 import PastillePrixPiece from './PastillePrixPiece.jsx'
+import { dateParis } from '../lib/paris.js'
 
 // Une info en lecture seule : une cellule de la grille, sur toute la largeur.
 function Ligne({ libelle, valeur }) {
@@ -295,7 +296,7 @@ export function FicheContenu({ set, lectureSeule, relais = null, lieux = [], lie
           )}
           {possede && relais?.url && <NoticesPdf key={set.id} numero={set.numero} relais={relais} />}
           <Ligne libelle="Sous-thème" valeur={set.sousTheme} />
-          {possede && <Ligne libelle="Ajouté le" valeur={set.dateAjout ? new Date(set.dateAjout).toLocaleDateString('fr-FR') : null} />}
+          {possede && <Ligne libelle="Ajouté le" valeur={set.dateAjout ? dateParis(set.dateAjout) : null} />}
           <Ligne libelle="Notes" valeur={set.notes} />
         </dl>
         {probleme && <p className="avis avis--erreur" role="alert">{probleme}</p>}

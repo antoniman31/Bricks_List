@@ -547,3 +547,38 @@ appui sur le logo (vrai bouton de 48 px, composant `Signature`) alterne cette co
 ### Règles communes mises à jour — 25/11/2026
 
 Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 8e4cde6), par la propagation automatique.
+
+### Règles communes mises à jour — 03/12/2026
+
+Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 456a10f), par la propagation automatique.
+
+### Règles communes mises à jour — 03/12/2026
+
+Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 563dd74), par la propagation automatique.
+
+### Règles communes mises à jour — 03/12/2026
+
+Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 3b64bd5), par la propagation automatique.
+
+### Règles communes mises à jour — 03/12/2026
+
+Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 654227d), par la propagation automatique.
+
+### Heure de Paris partout — 21/12/2026
+
+Audit du 21/12/2026, point 1 : seul `mention.js` lisait l'heure de Paris ; « aujourd'hui », les mois des stats et l'heure des copies en ligne suivaient le fuseau de l'appareil, et le nom du fichier d'export portait le jour UTC.
+- `src/lib/paris.js` : `jourParis`, `decalerJour`, `instantParis` et les formats d'affichage ; `dates.js`, `stats.js`, `frise.js`, `sortie.js`, `partage.js`, `sauvegardeEnLigne.js`, `StatsView` et `FicheSet` y passent.
+- Tests aux changements d'heure du 28/03 et du 31/10/2027, plus une garde qui refuse une date formatée hors de `paris.js` ; vus échouer sur l'ancien code. Les tests qui supposaient le fuseau de la machine donnent maintenant un instant de Paris.
+- Qualité : lint OK, 553 tests (joués aussi en New York et Tokyo). `verif:ui` complet : 604 écrans, 121 parcours, aucun écart.
+
+### Texte agrandi et orientation libre — 21/12/2026
+
+Audit du 21/12/2026, interface.
+- Textes des graphiques, interlignes des pastilles et des bandeaux : en rem, ils suivent la taille de texte du système. Ceux des graphiques sont plafonnés à 16 px.
+- Agrandir ces textes a révélé un recouvrement : sur douze mois, « nov. » et « déc. » se touchaient dès 130 %. Un mois sur deux est écrit en partant du dernier.
+- Manifeste : l'orientation n'est plus verrouillée en portrait.
+- Qualité : lint OK, 555 tests. `verif:ui` complet avant la correction du recouvrement (604 écrans, 121 parcours, aucun écart), puis filtré « stats » après (64 écrans, 122 parcours au total, aucun écart). Les 2 tests et le parcours ajoutés ont été vus échouer sur l'ancien code.
+
+### Liste « À faire par Antoni » — 21/12/2026
+
+Demandée par Antoni : ses actions étaient éparpillées dans `RESTE-A-FAIRE.md`. Elles sont en tête du fichier, les plus utiles d'abord.

@@ -1,5 +1,5 @@
 import { normaliserNumero } from './numero.js';
-import { dateSortieValide, dateValide } from './dates.js';
+import { anneeParis, dateSortieValide, dateValide } from './dates.js';
 import { normaliserEtiquettes } from './etiquettes.js';
 import { SOURCES_PRIX, prixValide } from './prix.js';
 import { libelleCourt } from './libelle.js';
@@ -47,7 +47,7 @@ function entierDansBornes(v, min, max) {
 //
 // Seul le numéro de set est indispensable : sans lui on ne sait pas de quel set
 // il s'agit et rien ne permet de le retrouver, la fiche est rejetée (null).
-export function normaliserSet(brut, { anneeMax = new Date().getFullYear() + 2, maintenant = new Date() } = {}) {
+export function normaliserSet(brut, { anneeMax = anneeParis() + 2, maintenant = new Date() } = {}) {
   if (!brut || typeof brut !== 'object' || Array.isArray(brut)) return null;
   const numero = normaliserNumero(brut.numero);
   if (!numero) return null;
