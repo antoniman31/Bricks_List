@@ -33,7 +33,6 @@ export default defineConfig({
         description: 'Collection de sets LEGO : catalogue, wishlist et statistiques.',
         lang: 'fr',
         display: 'standalone',
-        orientation: 'portrait',
         // Ces couleurs habillent l'app avant son exécution (écran de démarrage,
         // barre système). Un manifeste n'en porte qu'une : le noir du thème sombre,
         // le thème clair corrige la barre d'état dès que l'app démarre.
