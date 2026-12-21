@@ -219,7 +219,7 @@ function Mensuel({ nom, mois, mesures }) {
                 const h = (m[x.cle] / max) * (bas - 12)
                 return m[x.cle] > 0 ? <rect key={x.cle} x={x0 + k * largeur} y={bas - h} width={largeur - 1} height={h} rx="2" fill={x.couleur} /> : null
               })}
-              {i % 2 === 0 || i === mois.length - 1 ? <text className="courbe__axe" x={PAD + i * pas + pas / 2} y={H - 3} textAnchor="middle">{court(m)}</text> : null}
+              {(mois.length - 1 - i) % 2 === 0 ? <text className="courbe__axe" x={PAD + i * pas + pas / 2} y={H - 3} textAnchor="middle">{court(m)}</text> : null}
             </g>
           )
         })}
