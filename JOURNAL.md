@@ -578,3 +578,7 @@ Audit du 21/12/2026, interface.
 - Agrandir ces textes a révélé un recouvrement : sur douze mois, « nov. » et « déc. » se touchaient dès 130 %. Un mois sur deux est écrit en partant du dernier.
 - Manifeste : l'orientation n'est plus verrouillée en portrait.
 - Qualité : lint OK, 555 tests. `verif:ui` complet avant la correction du recouvrement (604 écrans, 121 parcours, aucun écart), puis filtré « stats » après (64 écrans, 122 parcours au total, aucun écart). Les 2 tests et le parcours ajoutés ont été vus échouer sur l'ancien code.
+
+### Liste « À faire par Antoni » — 21/12/2026
+
+Demandée par Antoni : ses actions étaient éparpillées dans `RESTE-A-FAIRE.md`. Elles sont en tête du fichier, les plus utiles d'abord.
