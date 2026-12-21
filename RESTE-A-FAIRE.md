@@ -10,6 +10,19 @@ Depuis la PR #66 : transfert collection ↔ wishlist (#67), boîtes BrickLink ga
 Rebrickable gardés via la route `/image` du relais (#69), sauvegarde complète avec toutes les images (#70), prix officiel
 de la wishlist (#71), correctif de la copie des rendus (#72).
 
+## À faire par Antoni (liste du 21/12/2026)
+
+L'essentiel d'abord ; le détail et les points plus anciens restent dans les sections suivantes. Dis à Claude ce qui est vu : la ligne part.
+
+- [ ] **Clé Rebrickable** apparue dans une capture : la régénérer, si ce n'est pas déjà fait (section 6).
+- [ ] **S26, Réglages › Images gardées** : relancer « Garder toutes les images », coller le message à Claude, puis faire un export
+      complet (section 1, point 2).
+- [ ] **PC, restauration réelle** depuis la copie en ligne (section 1, point 1 bis).
+- [ ] **S26, appli installée** : elle tourne en paysage ; Stats › Suivi reste lisible avec la taille de texte agrandie.
+- [ ] **S26, copie en ligne** : l'heure de la dernière copie est celle de Paris.
+- [ ] **S26, mode avion** : l'appli s'ouvre (section 5).
+- [ ] **Donner ou non l'« ok »** au correctif `blob:` de la CSP (section 1, point 0).
+
 ## 1. Tout de suite
 
 0. **CSP : `blob:` absent de `connect-src`** (trouvé le 21/11/2026, un écart de `verif:ui` en sombre 1280 px, non reproduit en rejouant le parcours seul). `Visionneuse.jsx` lit

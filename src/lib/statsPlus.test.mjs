@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { budgetThemes, donnees, extremes, mediane, pileAncienne, prixPieceWishlist, sousThemes, urgentWishlist } from './statsPlus.js';
 
-const AUJOURDHUI = new Date(2026, 10, 14, 10, 0); // 14 novembre 2026
+const AUJOURDHUI = new Date('2026-11-14T10:00:00+01:00'); // 14 novembre 2026
 let n = 0;
 const set = (o) => ({ id: `s${(n += 1)}`, nom: `Set ${n}`, numero: `${10000 + n}-1`, statut: 'possédé', theme: '', pieces: null, ...o });
 

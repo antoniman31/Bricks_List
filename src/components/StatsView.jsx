@@ -9,6 +9,7 @@ import { ecartEntre } from '../lib/frise.js'
 import { aujourdhuiISO } from '../lib/dates.js'
 import { formaterOctets } from '../lib/octets.js'
 import { clesImages, tailleImages } from '../lib/photosDB.js'
+import { dateParis } from '../lib/paris.js'
 
 const SERIES = ['var(--serie-1)', 'var(--serie-2)', 'var(--serie-3)', 'var(--serie-4)']
 // Une couleur par priorité, la même dans « Par priorité » et « Budget par priorité » (jamais selon la position dans la liste).
@@ -203,8 +204,8 @@ function Mensuel({ nom, mois, mesures }) {
   const max = Math.max(1, ...mois.flatMap((m) => mesures.map((x) => m[x.cle])))
   const pas = (W - 2 * PAD) / mois.length
   const largeur = Math.min(10, (pas - 4) / mesures.length)
-  const court = (m) => new Date(m.annee, m.mois, 1).toLocaleDateString('fr-FR', { month: 'short' })
-  const long = (m) => new Date(m.annee, m.mois, 1).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })
+  const court = (m) => dateParis(Date.UTC(m.annee, m.mois, 1), { month: 'short' })
+  const long = (m) => dateParis(Date.UTC(m.annee, m.mois, 1), { month: 'long', year: 'numeric' })
   return (
     <div>
       <svg viewBox={`0 0 ${W} ${H}`} className="courbe" role="img"
@@ -218,7 +219,7 @@ function Mensuel({ nom, mois, mesures }) {
                 const h = (m[x.cle] / max) * (bas - 12)
                 return m[x.cle] > 0 ? <rect key={x.cle} x={x0 + k * largeur} y={bas - h} width={largeur - 1} height={h} rx="2" fill={x.couleur} /> : null
               })}
-              {i % 2 === 0 || i === mois.length - 1 ? <text className="courbe__axe" x={PAD + i * pas + pas / 2} y={H - 3} textAnchor="middle">{court(m)}</text> : null}
+              {(mois.length - 1 - i) % 2 === 0 ? <text className="courbe__axe" x={PAD + i * pas + pas / 2} y={H - 3} textAnchor="middle">{court(m)}</text> : null}
             </g>
           )
         })}
