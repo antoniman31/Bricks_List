@@ -232,9 +232,9 @@ test('acheter un set souhaité efface sa priorité', () => {
   assert.equal(acheter([s], s.id, 'scellé')[0].priorite, null);
 });
 
-test('acheter note le jour de l\'achat (jour local)', () => {
+test('acheter note le jour de l\'achat (jour de Paris)', () => {
   const [s] = ajouter([], { ...BASE, statut: 'souhaité' }).sets;
-  const achete = acheter([s], s.id, 'scellé', new Date(2026, 10, 3, 23, 50))[0];
+  const achete = acheter([s], s.id, 'scellé', new Date('2026-11-03T23:50:00+01:00'))[0];
   assert.equal(achete.statut, 'possédé');
   assert.equal(achete.dateAchat, '2026-11-03');
 });
@@ -342,7 +342,7 @@ test('aperçu de la remise en wishlist : combien de sets perdent chaque champ, s
 
 test('aller-retour : l\'achat remet un état et la date du jour, sans rendre l\'ancien état', () => {
   const retour = remettreEnWishlist(liste(), new Set(['a']), 'forte');
-  const rachete = acheter(retour, 'a', 'scellé', new Date(2026, 10, 11));
+  const rachete = acheter(retour, 'a', 'scellé', new Date('2026-11-11T00:00:00+01:00'));
   const a = rachete.find((s) => s.id === 'a');
   assert.deepEqual([a.statut, a.etat, a.dateAchat, a.priorite, a.emplacement], ['possédé', 'scellé', '2026-11-11', null, '']);
 });

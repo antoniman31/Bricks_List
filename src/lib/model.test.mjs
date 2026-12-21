@@ -136,7 +136,7 @@ test('priorité : un set possédé n\'en a pas (acheter la fait disparaître)', 
 });
 
 // ---------- dates d'achat et de montage ----------
-const NOW = new Date(2026, 10, 3);
+const NOW = new Date('2026-11-03T00:00:00+01:00');
 const AVEC = (o) => normaliserSet({ numero: '75192-1', nom: 'Faucon', statut: 'possédé', ...o }, { maintenant: NOW });
 
 test('dates : gardées pour un set possédé, sans correction', () => {
