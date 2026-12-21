@@ -1,5 +1,6 @@
 import { validerSets } from './model.js';
 import { TAILLE_MAX_AVEC_IMAGES, blocImages, lireImages } from './imagesExport.js';
+import { jourParis } from './paris.js';
 
 const VERSION = 1;
 export const TAILLE_MAX = 5 * 1024 * 1024;
@@ -12,7 +13,7 @@ const SETS_MAX = 5000;
 export function exporter(sets, maintenant = new Date(), images = null) {
   const base = { version: VERSION, exporteLe: maintenant.toISOString(), sets };
   return {
-    nom: `bricks-list-${maintenant.toISOString().slice(0, 10)}.json`,
+    nom: `bricks-list-${jourParis(maintenant)}.json`,
     contenu: images ? JSON.stringify({ ...base, images: blocImages(images) }) : JSON.stringify(base, null, 2),
   };
 }

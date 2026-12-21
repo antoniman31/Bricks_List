@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { evenementsAVenir, reperesDate } from './avenir.js';
 
-const AUJOURDHUI = new Date(2026, 10, 14, 10, 0); // 14 novembre 2026
+const AUJOURDHUI = new Date('2026-11-14T10:00:00+01:00'); // 14 novembre 2026
 const set = (id, nom, extra = {}) => ({ id, nom, numero: '10000-1', statut: 'souhaité', ...extra });
 
 test('reperesDate : mois en toutes lettres, jour, mois court ; une date fausse donne null', () => {

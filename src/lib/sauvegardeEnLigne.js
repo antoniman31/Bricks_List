@@ -3,6 +3,7 @@
 import { formaterOctets } from './octets.js';
 import { libelleDelai } from './sauvegarde.js';
 import { STOCKAGE_BLOQUE, ECRITURE_IMPOSSIBLE } from './messages.js';
+import { dateParis, heureParis } from './paris.js';
 
 const CLE_ENVOI = 'bl_derniere_copie_en_ligne';
 const JOUR_MS = 24 * 60 * 60 * 1000;
@@ -26,12 +27,12 @@ export function noterEnvoi(maintenant = new Date(), store) {
   try { s.setItem(CLE_ENVOI, maintenant.toISOString()); return { ok: true, erreur: null }; } catch { return { ok: false, erreur: ECRITURE_IMPOSSIBLE }; }
 }
 
-// « 14 nov. 2026 à 15:30 » : la date d'une copie, dans le fuseau de l'appareil.
+// « 14 nov. 2026 à 15:30 » : la date d'une copie, à l'heure de Paris.
 export function libelleCopie(iso, octets) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
-  const date = d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
-  const heure = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  const date = dateParis(d, { day: 'numeric', month: 'short', year: 'numeric' });
+  const heure = heureParis(d);
   return `${date} à ${heure}${Number.isFinite(octets) && octets > 0 ? ` · ${formaterOctets(octets)}` : ''}`;
 }
 

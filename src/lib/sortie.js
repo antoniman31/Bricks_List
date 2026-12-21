@@ -3,6 +3,7 @@
 // via le relais (voir relais.js).
 import { joursJusque } from './dates.js';
 import { aPreRemplir } from './prix.js';
+import { dateParis } from './paris.js';
 
 // Où en est ce set : null sans date ; sinon { date, jours, aVenir }. « Aujourd'hui » compte comme sorti.
 export function etatSortie(set, maintenant = new Date()) {
@@ -11,12 +12,10 @@ export function etatSortie(set, maintenant = new Date()) {
   return { date: set.dateSortie, jours, aVenir: jours > 0 };
 }
 
-const MOIS_COURTS = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
-
-// « 1 janv. 2027 », construit sans passer par un instant UTC (qui décalerait le jour).
+// « 1 janv. 2027 »
 export function dateCourte(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso ?? '');
-  return m ? MOIS_COURTS.format(new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]))) : '';
+  return m ? dateParis(iso, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 }
 
 // « demain », « dans 12 jours », « dans 5 mois » : un ordre de grandeur plutôt qu'un compte exact quand

@@ -563,3 +563,10 @@ Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 3b64bd
 ### Règles communes mises à jour — 03/12/2026
 
 Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 654227d), par la propagation automatique.
+
+### Heure de Paris partout — 21/12/2026
+
+Audit du 21/12/2026, point 1 : seul `mention.js` lisait l'heure de Paris ; « aujourd'hui », les mois des stats et l'heure des copies en ligne suivaient le fuseau de l'appareil, et le nom du fichier d'export portait le jour UTC.
+- `src/lib/paris.js` : `jourParis`, `decalerJour`, `instantParis` et les formats d'affichage ; `dates.js`, `stats.js`, `frise.js`, `sortie.js`, `partage.js`, `sauvegardeEnLigne.js`, `StatsView` et `FicheSet` y passent.
+- Tests aux changements d'heure du 28/03 et du 31/10/2027, plus une garde qui refuse une date formatée hors de `paris.js` ; vus échouer sur l'ancien code. Les tests qui supposaient le fuseau de la machine donnent maintenant un instant de Paris.
+- Qualité : lint OK, 553 tests (joués aussi en New York et Tokyo). `verif:ui` complet : 604 écrans, 121 parcours, aucun écart.

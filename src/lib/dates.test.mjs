@@ -2,11 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { aujourdhuiISO, dateValide, anneeDe, formaterDate } from './dates.js';
 
-const MAINTENANT = new Date(2026, 10, 3, 23, 30); // 3 novembre 2026, tard le soir
+const MAINTENANT = new Date('2026-11-03T23:30:00+01:00'); // 3 novembre 2026, tard le soir
 
-test('aujourdhuiISO suit le jour local, pas le jour UTC', () => {
+test('aujourdhuiISO suit le jour de Paris, pas le jour UTC', () => {
   assert.equal(aujourdhuiISO(MAINTENANT), '2026-11-03');
-  assert.equal(aujourdhuiISO(new Date(2026, 0, 5)), '2026-01-05');
+  assert.equal(aujourdhuiISO(new Date('2026-01-05T00:00:00+01:00')), '2026-01-05');
+  assert.equal(aujourdhuiISO(new Date('2026-12-20T23:30:00Z')), '2026-12-21');
 });
 
 test('dateValide accepte une vraie date passée ou du jour', () => {
@@ -31,7 +32,7 @@ test('dateValide refuse avant 1949 et le futur (un jour de tolérance)', () => {
 test('anneeDe et formaterDate', () => {
   assert.equal(anneeDe('2026-11-03'), 2026);
   assert.equal(anneeDe('n\'importe quoi'), null);
-  assert.equal(formaterDate('2026-11-03'), (new Date(2026, 10, 3)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }));
+  assert.equal(formaterDate('2026-11-03'), '3 novembre 2026');
   assert.match(formaterDate('2026-11-03'), /3 novembre 2026/);
   assert.equal(formaterDate('x'), '');
   assert.equal(formaterDate(null), '');

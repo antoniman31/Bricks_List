@@ -6,7 +6,7 @@ import { normaliserSet } from './model.js';
 import { filtrer, trier } from './recherche.js';
 import { modifier } from './collection.js';
 
-const AUJOURDHUI = new Date(2026, 10, 5, 15, 30); // 5 novembre 2026, l'après-midi
+const AUJOURDHUI = new Date('2026-11-05T15:30:00+01:00'); // 5 novembre 2026, l'après-midi
 const set = (id, dateSortie, extra = {}) => ({ id, numero: `${10000 + id.length}-1`, nom: `Set ${id}`, statut: 'souhaité', dateSortie, sortieSource: dateSortie ? 'brickset' : null, ...extra });
 
 test('dateSortieValide : l\'avenir est permis (dans une limite), pas l\'absurde', () => {
@@ -21,7 +21,7 @@ test('joursJusque : jours calendaires, quelle que soit l\'heure', () => {
   assert.equal(joursJusque('2026-11-06', AUJOURDHUI), 1);
   assert.equal(joursJusque('2027-01-01', AUJOURDHUI), 57);
   assert.equal(joursJusque('2026-11-04', AUJOURDHUI), -1);
-  assert.equal(joursJusque('2026-11-06', new Date(2026, 10, 5, 23, 59)), 1);
+  assert.equal(joursJusque('2026-11-06', new Date('2026-11-05T23:59:00+01:00')), 1);
   assert.equal(joursJusque('pas une date', AUJOURDHUI), null);
 });
 
