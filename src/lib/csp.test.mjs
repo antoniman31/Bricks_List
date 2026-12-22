@@ -20,6 +20,12 @@ test('la politique n\'autorise ni script en ligne ni eval', () => {
   assert.match(p, /base-uri 'none'/);
 });
 
+// « Partager » relit l'image affichée par fetch : une photo ou une boîte gardée sur l'appareil a une adresse blob:.
+test('une image gardée sur l\'appareil peut être relue, sans ouvrir le http', () => {
+  const connexions = politique('').split('; ').find((d) => d.startsWith('connect-src'));
+  assert.equal(connexions, "connect-src 'self' blob: https:");
+});
+
 test('la CSP se place juste après <meta charset>, avant le premier script', () => {
   const html = '<head>\n    <meta charset="UTF-8" />\n    <script>alert(1)</script>\n</head>';
   const sortie = ajouterCsp(html);

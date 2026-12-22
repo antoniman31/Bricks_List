@@ -582,3 +582,10 @@ Audit du 21/12/2026, interface.
 ### Liste « À faire par Antoni » — 21/12/2026
 
 Demandée par Antoni : ses actions étaient éparpillées dans `RESTE-A-FAIRE.md`. Elles sont en tête du fichier, les plus utiles d'abord.
+
+### « Partager » sur une image de l'appareil — 22/12/2026
+
+En plein écran, « Partager » (ou « Enregistrer ») échouait sur toute image gardée sur l'appareil : photo personnelle, boîte, rendu. L'appli relit l'image affichée par son adresse `blob:`, que la CSP refusait dans `connect-src` ; le message conseillait à tort de garder l'image d'abord. Repéré le 21/11/2026 sans être reproduit ; reproduit ici à chaque fois avec une photo personnelle.
+
+- `blob:` ajouté à `connect-src` : une telle adresse n'est créée que par la page, aucun serveur de plus n'est ouvert.
+- Qualité : lint OK, 556 tests. `verif:ui` filtré « plein écran » : 26 écrans, 123 parcours au total, aucun écart. Le test et le parcours ajoutés ont été vus échouer sur l'ancien code.

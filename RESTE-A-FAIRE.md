@@ -21,14 +21,10 @@ L'essentiel d'abord ; le détail et les points plus anciens restent dans les sec
 - [ ] **S26, appli installée** : elle tourne en paysage ; Stats › Suivi reste lisible avec la taille de texte agrandie.
 - [ ] **S26, copie en ligne** : l'heure de la dernière copie est celle de Paris.
 - [ ] **S26, mode avion** : l'appli s'ouvre (section 5).
-- [ ] **Donner ou non l'« ok »** au correctif `blob:` de la CSP (section 1, point 0).
+- [ ] **S26, plein écran** : « Partager » fonctionne sur une photo personnelle et sur une boîte gardée.
 
 ## 1. Tout de suite
 
-0. **CSP : `blob:` absent de `connect-src`** (trouvé le 21/11/2026, un écart de `verif:ui` en sombre 1280 px, non reproduit en rejouant le parcours seul). `Visionneuse.jsx` lit
-   l'image affichée par `fetch(img.currentSrc)` ; une fois la boîte gardée sur l'appareil, `currentSrc` est une adresse `blob:` et la CSP (`connect-src 'self' https:`, `src/lib/csp.js`)
-   la refuse : « Partager » / « Enregistrer » échouerait avec un message trompeur (« garde-la d'abord »). Correctif probable : ajouter `blob:` à `connect-src`, avec un test de `csp.js`
-   et un parcours qui force l'image en `blob:`. **À proposer à Antoni avant de coder.** À vérifier sur le S26 : plein écran sur une boîte gardée, « Partager ».
 0 bis. **Règle Design, couleurs en jetons : faite** (voir `JOURNAL.md`). **À vérifier sur le S26 ou le PC** : la fiche d'un set (voiles sur la photo, étoile, flèches, fermeture), le plein écran, la planche
    et le bandeau « Retiré » ont le même aspect qu'avant, en thème clair et sombre.
 0 ter. **Messages d'erreur (24/11/2026)** : forme « constat : action » partout où un message s'arrêtait au constat. **À vérifier sur le S26** : saisir une

@@ -29,7 +29,9 @@ export function politique(html) {
     "style-src 'self'",
     // Photos personnelles en blob:, petites images de l'interface en data:.
     "img-src 'self' data: blob: https:",
-    "connect-src 'self' https:",
+    // blob: pour « Partager », qui relit l'image affichée : une photo ou une image gardée sur l'appareil a une adresse blob:.
+    // Une telle adresse n'est créée que par la page elle-même : elle n'ouvre aucun serveur de plus.
+    "connect-src 'self' blob: https:",
     "font-src 'self' data:",
     "manifest-src 'self'",
     "worker-src 'self'",
