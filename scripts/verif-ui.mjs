@@ -792,6 +792,21 @@ const ECRANS = {
     const [telechargement] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }), p.click('dialog.visionneuse .visionneuse__action:not([aria-pressed])')]);
     exiger(/^\d+-\d+-boite\.(png|jpg)$/.test(telechargement.suggestedFilename()), `nom de fichier inattendu : ${telechargement.suggestedFilename()}`);
   },
+  // Une photo personnelle, comme toute image gardée sur l'appareil, s'affiche par une adresse blob: : la CSP doit laisser l'appli la relire.
+  'plein écran : enregistrer une photo de l\'appareil': async (p) => {
+    await p.locator('.carte:has-text("Set numéro 1 avec")').click();
+    await allerA(p, 'Ajouter une photo');
+    await choisirPhoto(p);
+    await p.waitForSelector('dialog[open] .recadrage__image');
+    await p.click('dialog[open] button:has-text("Enregistrer")');
+    await p.waitForSelector('.heros__legende:has-text("Ma photo")');
+    await p.click('.heros__ouvrir');
+    await p.waitForSelector('dialog.visionneuse[open] img.vignette--plein');
+    const source = await p.locator('dialog.visionneuse img.vignette--plein').evaluate((i) => i.currentSrc);
+    exiger(source.startsWith('blob:'), `le parcours doit porter sur une image de l'appareil (${source})`);
+    const [telechargement] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }), p.click('dialog.visionneuse .visionneuse__action:not([aria-pressed])')]);
+    exiger(/\.jpg$/.test(telechargement.suggestedFilename()), `nom de fichier inattendu : ${telechargement.suggestedFilename()}`);
+  },
   // Images supplémentaires de Brickset (relais simulé : cinq images dont une « Box »). La liste se demande sur appui ; les images se voient en ligne ;
   // celles qu'on garde sont copiées sur l'appareil (et partent dans l'export) ; la planche les montre toutes en miniatures.
   'brickset : chercher les images (carrousel, planche)': async (p) => {
