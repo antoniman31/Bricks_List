@@ -589,3 +589,7 @@ En plein écran, « Partager » (ou « Enregistrer ») échouait sur toute image
 
 - `blob:` ajouté à `connect-src` : une telle adresse n'est créée que par la page, aucun serveur de plus n'est ouvert.
 - Qualité : lint OK, 556 tests. `verif:ui` filtré « plein écran » : 26 écrans, 123 parcours au total, aucun écart. Le test et le parcours ajoutés ont été vus échouer sur l'ancien code.
+
+### Règles communes mises à jour — 27/12/2026
+
+Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit ee8accc), par la propagation automatique.
